@@ -1,0 +1,126 @@
+:root {
+    --bg-color: #0b0c10;
+    --text-color: #c5c6c7;
+    --accent: #66fcf1;
+    --accent-secondary: #45a29e;
+    --card-bg: rgba(31, 40, 51, 0.6);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 10%, #1f2833 0%, #0b0c10 100%);
+}
+
+.app-container {
+    padding: 40px;
+    max-width: 900px;
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 60px;
+    color: #a0a0a0;
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 252, 241, 0.1);
+    border-color: rgba(102, 252, 241, 0.3);
+}
+
+.feature-card h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    color: #fff;
+}
+
+.feature-card p {
+    color: #a0a0a0;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+#chatbot-container {
+    position: absolute;
+    /* absolute or fixed, choose fixed to follow scrolling if added later */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 280px;
+    height: 280px;
+    z-index: 1000;
+    border-radius: 50%;
+    pointer-events: auto;
+    /* Allow dragging or clicks if we want */
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5));
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+#chatbot-container:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .app-container {
+        padding: 20px;
+    }
+
+    #chatbot-container {
+        width: 200px;
+        height: 200px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
