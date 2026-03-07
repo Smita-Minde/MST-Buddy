@@ -89,7 +89,6 @@ h1 {
 
 #chatbot-container {
     position: absolute;
-    /* absolute or fixed, choose fixed to follow scrolling if added later */
     position: fixed;
     bottom: 20px;
     right: 20px;
@@ -98,7 +97,6 @@ h1 {
     z-index: 1000;
     border-radius: 50%;
     pointer-events: auto;
-    /* Allow dragging or clicks if we want */
     filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5));
     transition: transform 0.2s;
     cursor: pointer;
